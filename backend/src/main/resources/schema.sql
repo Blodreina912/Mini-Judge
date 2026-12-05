@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS problems (id INT PRIMARY KEY, title TEXT NOT NULL, statement TEXT NOT NULL, difficulty TEXT NOT NULL, time_limit_ms INT NOT NULL, memory_limit_mb INT NOT NULL);
+CREATE TABLE IF NOT EXISTS test_cases (id INT PRIMARY KEY, problem_id INT NOT NULL REFERENCES problems, input TEXT NOT NULL, expected_output TEXT NOT NULL, is_sample BOOLEAN NOT NULL);
+CREATE TABLE IF NOT EXISTS submissions (id BIGSERIAL PRIMARY KEY, problem_id INT NOT NULL REFERENCES problems, code TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'QUEUED', verdict TEXT, runtime_ms INT, details TEXT, created_at TIMESTAMPTZ DEFAULT now());

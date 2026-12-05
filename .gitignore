@@ -1,0 +1,6 @@
+target/
+*.class
+*.log
+node_modules/
+dist/
+.env

@@ -2,7 +2,7 @@
 
 A small online judge for Java. Submit a solution, let it run in an isolated container and get a verdict back.
 
-> **Status:** work in progress. This README describes the planned design.
+> **Status:** work in progress. Tick off features once you have tested them.
 
 ## Why
 
@@ -60,7 +60,7 @@ React -> API -> submissions table (queue) -> Worker -> Docker sandbox
 
 Docker alone is not a strong enough boundary for a public judge. Run this locally unless you add stronger isolation.
 
-## Planned project structure
+## Project structure
 
 ```
 mini-judge/
@@ -70,12 +70,11 @@ mini-judge/
 │   ├── worker/
 │   └── sandbox/
 ├── frontend/src/
-├── sandbox/Dockerfile
 ├── docker-compose.yml
 └── README.md
 ```
 
-## Planned API
+## API
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -95,7 +94,21 @@ submissions(id, problem_id, code, status, verdict, runtime_ms, created_at)
 
 ## Getting started
 
-Setup steps will be added once the first version runs.
+You need JDK 17+, Maven, Node.js and Docker, on Linux, macOS or WSL.
+
+```bash
+docker pull eclipse-temurin:17-jdk
+docker compose up -d db
+cd backend && mvn spring-boot:run
+```
+
+In a second terminal:
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Open http://localhost:5174.
 
 ## Roadmap
 
